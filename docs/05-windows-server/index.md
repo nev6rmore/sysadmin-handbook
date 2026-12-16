@@ -2,14 +2,32 @@
 
 Администрирование Windows Server и домена.
 
-!!! info "Раздел в разработке"
-    Страницы появятся по мере написания курса. Ниже план тем.
+## Страницы раздела
 
-## План тем
+<div class="grid cards" markdown>
 
-- [ ] Установка и начальная настройка
-- [ ] Active Directory и домены
-- [ ] DNS и DHCP на Windows Server
-- [ ] Групповые политики (GPO)
-- [ ] Файловый сервер и права доступа
-- [ ] Удалённый доступ (RDP)
+-   :material-account-group:{ .lg .middle } __Active Directory__
+
+    ---
+
+    Домен, OU, пользователи
+
+    [:octicons-arrow-right-24: Открыть](01-ad.md)
+
+-   :material-dns:{ .lg .middle } __DNS и DHCP__
+
+    ---
+
+    Настройка через PowerShell
+
+    [:octicons-arrow-right-24: Открыть](02-dns-dhcp.md)
+
+-   :material-tune:{ .lg .middle } __Групповые политики__
+
+    ---
+
+    Создание и проверка GPO
+
+    [:octicons-arrow-right-24: Открыть](03-gpo.md)
+
+</div>

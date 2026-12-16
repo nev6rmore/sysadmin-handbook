@@ -2,15 +2,32 @@
 
 Наблюдение за системами и резервное копирование.
 
-!!! info "Раздел в разработке"
-    Страницы появятся по мере написания курса. Ниже план тем.
+## Страницы раздела
 
-## План тем
+<div class="grid cards" markdown>
 
-- [ ] Логи и их анализ
-- [ ] Мониторинг состояния сервера (atop)
-- [ ] Системы мониторинга (Zabbix, Prometheus)
-- [ ] Резервное копирование: сервер, агент, узел хранилища, план копирования
-- [ ] Инструменты: rsync, restic, borg
-- [ ] Стратегия 3-2-1
-- [ ] Проверка восстановления
+-   :material-text-box-search:{ .lg .middle } __Логи__
+
+    ---
+
+    journalctl и logrotate
+
+    [:octicons-arrow-right-24: Открыть](01-logs.md)
+
+-   :material-chart-line:{ .lg .middle } __Мониторинг__
+
+    ---
+
+    Что и чем следить
+
+    [:octicons-arrow-right-24: Открыть](02-monitoring.md)
+
+-   :material-backup-restore:{ .lg .middle } __Резервное копирование__
+
+    ---
+
+    Правило 3-2-1, rsync, cron
+
+    [:octicons-arrow-right-24: Открыть](03-backup.md)
+
+</div>

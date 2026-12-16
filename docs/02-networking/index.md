@@ -138,6 +138,22 @@
 
     [:octicons-arrow-right-24: Открыть](../06-services/02-dhcp.md)
 
+-   :material-flask-outline:{ .lg .middle } __Лабораторная__
+
+    ---
+
+    VLAN, маршрутизация и NAT на стенде
+
+    [:octicons-arrow-right-24: Открыть](14-lab.md)
+
+-   :material-content-save-cog-outline:{ .lg .middle } __Постоянная настройка сети__
+
+    ---
+
+    Debian и ALT: чтобы пережило перезагрузку
+
+    [:octicons-arrow-right-24: Открыть](15-persistent.md)
+
 </div>
 
 ## Планируется

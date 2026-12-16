@@ -2,20 +2,57 @@
 
 Администрирование Linux: от первого входа до сервисов.
 
-!!! info "Раздел в разработке"
-    Страницы появятся по мере написания курса. Ниже план тем.
 
-## План тем
+## Страницы раздела
 
-- [ ] Установка и первый вход
-- [ ] Файловая система и структура каталогов
-- [ ] Права доступа, пользователи, группы, sudo
-- [ ] Пакетные менеджеры (apt, dnf)
-- [ ] Процессы и systemd
-- [ ] Настройка сети в Linux (ip, systemd-networkd, NetworkManager)
-- [ ] SSH и его защита: порт, разрешённые пользователи, число попыток, баннер
-- [ ] Диски и разделы, файловые системы, автомонтирование (fstab)
-- [ ] Программный RAID (mdadm)
-- [ ] NFS: сервер и автомонтирование на клиенте
-- [ ] Синхронизация времени (chrony), часовой пояс
-- [ ] Основы bash, cron
+<div class="grid cards" markdown>
+
+-   :material-account-group:{ .lg .middle } __Пользователи, группы и sudo__
+
+    ---
+
+    UID, права администратора
+
+    [:octicons-arrow-right-24: Открыть](01-users.md)
+
+-   :material-console-network:{ .lg .middle } __SSH__
+
+    ---
+
+    Порт, доступ, ключи
+
+    [:octicons-arrow-right-24: Открыть](02-ssh.md)
+
+-   :material-harddisk:{ .lg .middle } __Диски и RAID__
+
+    ---
+
+    Уровни RAID и mdadm
+
+    [:octicons-arrow-right-24: Открыть](03-raid.md)
+
+-   :material-folder-network:{ .lg .middle } __NFS__
+
+    ---
+
+    Общая папка по сети
+
+    [:octicons-arrow-right-24: Открыть](04-nfs.md)
+
+-   :material-clock-outline:{ .lg .middle } __Время__
+
+    ---
+
+    Часовой пояс и NTP
+
+    [:octicons-arrow-right-24: Открыть](05-time.md)
+
+-   :material-flask-outline:{ .lg .middle } __Лабораторная__
+
+    ---
+
+    Настройка сервера с проверками
+
+    [:octicons-arrow-right-24: Открыть](06-lab.md)
+
+</div>

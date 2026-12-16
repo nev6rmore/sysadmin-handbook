@@ -2,15 +2,32 @@
 
 Защита серверов и сети.
 
-!!! info "Раздел в разработке"
-    Страницы появятся по мере написания курса. Ниже план тем.
+## Страницы раздела
 
-## План тем
+<div class="grid cards" markdown>
 
-- [ ] Основы информационной безопасности
-- [ ] Файрвол (iptables, nftables), межсетевой экран
-- [ ] Защита SSH
-- [ ] Fail2ban: защита от перебора паролей
-- [ ] Сертификаты и PKI: центр сертификации, выдача сертификатов, HTTPS
-- [ ] Защита протоколов маршрутизации (аутентификация OSPF)
-- [ ] VPN (WireGuard, OpenVPN)
+-   :material-wall-fire:{ .lg .middle } __Файрвол__
+
+    ---
+
+    Цепочки и правила iptables
+
+    [:octicons-arrow-right-24: Открыть](01-firewall.md)
+
+-   :material-shield-key:{ .lg .middle } __Защита SSH и fail2ban__
+
+    ---
+
+    Ключи и блокировка подбора
+
+    [:octicons-arrow-right-24: Открыть](02-hardening.md)
+
+-   :material-certificate:{ .lg .middle } __Сертификаты и VPN__
+
+    ---
+
+    CA, OpenSSL, туннели
+
+    [:octicons-arrow-right-24: Открыть](03-certificates-vpn.md)
+
+</div>

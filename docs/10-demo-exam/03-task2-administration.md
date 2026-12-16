@@ -11,16 +11,18 @@
 - порты SSH на серверах, DHCP-сервер, DNS-сервер;
 - на HQ-SRV два дополнительных диска по 1 ГБ.
 
+[Разбор задания по шагам](06-task2-walkthrough.md)
+
 ## Чек-лист требований
 
 | № | Что нужно сделать | Тема методички |
 |---|---|---|
 | 1 | Samba DC на BR-SRV: ввести HQ-CLI в домен; создать 5 пользователей `hquser1` ... `hquser5`; политика паролей (минимум 8 символов, блокировка после 5 неудачных попыток); группа `hq`, добавить в неё пользователей; вход на HQ-CLI; для группы `hq` повышение прав только для команд `cat`, `grep`, `id` | Сервисы: контроллер домена на Samba |
-| 2 | RAID 0 из двух дисков на HQ-SRV: устройство `md0`, конфигурация в `/etc/mdadm.conf`, раздел с файловой системой ext4, автомонтирование в `/raid` | Linux: диски, RAID (mdadm) |
-| 3 | NFS на HQ-SRV: каталог `/raid/nfs`, чтение и запись только для сети HQ-CLI; на HQ-CLI автомонтирование в `/mnt/nfs` | Linux: NFS |
-| 4 | Служба времени chrony на ISP: стратум 5, клиенты HQ-SRV, HQ-CLI, BR-RTR, BR-SRV | Linux: синхронизация времени |
-| 5 | Ansible на BR-SRV: инвентарь из HQ-SRV, HQ-CLI, HQ-RTR, BR-RTR; рабочий каталог `/etc/ansible`; `ping` без ошибок и предупреждений | Автоматизация: Ansible |
-| 6 | Веб-приложение в Docker на BR-SRV: стек приложения и БД через `compose.yaml`, образы из `Additional.iso`, приложение `testapp` на порту 8080 | Виртуализация и контейнеры: Docker Compose |
+| 2 | RAID 0 из двух дисков на HQ-SRV: устройство `md0`, конфигурация в `/etc/mdadm.conf`, раздел с файловой системой ext4, автомонтирование в `/raid` | [RAID](../03-linux/03-raid.md) |
+| 3 | NFS на HQ-SRV: каталог `/raid/nfs`, чтение и запись только для сети HQ-CLI; на HQ-CLI автомонтирование в `/mnt/nfs` | [NFS](../03-linux/04-nfs.md) |
+| 4 | Служба времени chrony на ISP: стратум 5, клиенты HQ-SRV, HQ-CLI, BR-RTR, BR-SRV | [Время](../03-linux/05-time.md) |
+| 5 | Ansible на BR-SRV: инвентарь из HQ-SRV, HQ-CLI, HQ-RTR, BR-RTR; рабочий каталог `/etc/ansible`; `ping` без ошибок и предупреждений | [Ansible](../09-automation/02-ansible.md) |
+| 6 | Веб-приложение в Docker на BR-SRV: стек приложения и БД через `compose.yaml`, образы из `Additional.iso`, приложение `testapp` на порту 8080 | [Docker](../04-virtualization/03-docker.md) |
 | 7 | Веб-приложение на HQ-SRV: Apache, MariaDB, импорт `dump.sql` в базу `webdb`, пользователь БД `web`, файлы `index.php` и `logo.png` в корень сайта, учётные данные БД в `index.php` | Сервисы: Apache и MariaDB |
 | 8 | Проброс портов (DNAT): 8080 на BR-RTR в `testapp`, 8080 на HQ-RTR в веб-приложение HQ-SRV, 2027 на HQ-RTR в HQ-SRV, 2027 на BR-RTR в BR-SRV | [NAT и проброс портов](../02-networking/13-nat-iptables.md) |
 | 9 | Установить Яндекс Браузер на HQ-CLI, отметить в отчёте | Linux: пакетные менеджеры |

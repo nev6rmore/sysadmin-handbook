@@ -9,22 +9,34 @@
     "02-networking/08-vlan": [["Что такое trunk-порт?", "Порт, передающий несколько VLAN", "Порт только для одного ПК", "Отключённый порт"], ["Какой стандарт тегирует кадры VLAN?", "802.1Q", "802.11", "802.3af"]],
     "02-networking/09-nat": [["Чем PAT отличает соединения за одним адресом?", "Номерами портов", "MAC-адресами", "Именами хостов"]],
     "06-services/01-dns": [["Какая запись переводит адрес в имя?", "PTR", "A", "CNAME"], ["Какой порт использует DNS?", "53", "67", "22"]],
-    "06-services/02-dhcp": [["Какой пакет DHCP клиент шлёт первым?", "Discover", "Offer", "Request"], ["На каком порту слушает DHCP-сервер?", "67", "53", "80"]]
+    "06-services/02-dhcp": [["Какой пакет DHCP клиент шлёт первым?", "Discover", "Offer", "Request"], ["На каком порту слушает DHCP-сервер?", "67", "53", "80"]],
+    "01-basics/05-filesystems": [["Какой файл отвечает за монтирование при загрузке?", "/etc/fstab", "/etc/passwd", "/etc/hosts"]],
+    "01-basics/06-processes": [["Какая команда включает автозапуск службы?", "systemctl enable", "systemctl start", "systemctl status"]],
+    "01-basics/07-terminal": [["Что делает знак | между командами?", "Передаёт вывод следующей команде", "Запускает их одновременно в фоне", "Записывает вывод в файл"]],
+    "01-basics/08-troubleshooting": [["Пинг по IP есть, по имени нет. Что проверять?", "DNS", "Кабель", "Маску подсети"]],
+    "03-linux/01-users": [["Что задаёт ключ -u у useradd?", "UID", "Имя группы", "Пароль"]],
+    "03-linux/02-ssh": [["Какая команда проверяет конфигурацию sshd?", "sshd -t", "ssh -v", "ss -tlnp"]],
+    "03-linux/03-raid": [["Сколько дисков минимум нужно для RAID 5?", "3", "2", "4"]],
+    "03-linux/04-nfs": [["В каком файле описывают общие папки NFS?", "/etc/exports", "/etc/fstab", "/etc/nfs.share"]],
+    "03-linux/05-time": [["Какая служба синхронизирует время в статье?", "chrony", "cron", "rsync"]],
+    "04-virtualization/01-basics": [["Где работает гипервизор 1 типа?", "Прямо на железе", "Внутри обычной ОС", "В браузере"]],
+    "04-virtualization/02-proxmox": [["На каком порту веб-интерфейс Proxmox?", "8006", "8080", "443"]],
+    "04-virtualization/03-docker": [["Что сохраняет данные после удаления контейнера?", "Том", "Образ", "Порт"]],
+    "05-windows-server/01-ad": [["Что хранит каталог и проверяет вход в домен?", "Контроллер домена", "OU", "DHCP-сервер"]],
+    "05-windows-server/02-dns-dhcp": [["Какой DNS указывать клиентам домена?", "Контроллер домена", "Любой публичный", "Шлюз провайдера"]],
+    "05-windows-server/03-gpo": [["Какая команда обновляет политики на клиенте?", "gpupdate /force", "gpresult /r", "ipconfig /renew"]],
+    "07-security/01-firewall": [["Какая цепочка обрабатывает проходящий трафик?", "FORWARD", "INPUT", "OUTPUT"]],
+    "07-security/02-hardening": [["Что делает fail2ban?", "Блокирует адреса, подбирающие пароль", "Шифрует диск", "Обновляет систему"]],
+    "07-security/03-certificates-vpn": [["Шифрует ли GRE трафик сам по себе?", "Нет", "Да, всегда", "Только по UDP"]],
+    "08-monitoring-backup/01-logs": [["Какая команда следит за журналом в реальном времени?", "journalctl -f", "journalctl -b", "journalctl -p err"]],
+    "08-monitoring-backup/02-monitoring": [["Какая команда показывает занятое место на дисках?", "df -h", "free -h", "uptime"]],
+    "08-monitoring-backup/03-backup": [["Что значит «1» в правиле 3-2-1?", "Одна копия в другом месте", "Один носитель", "Одна копия в год"]],
+    "09-automation/01-bash": [["Как сделать скрипт исполняемым?", "chmod +x", "chown +x", "bash -n"]],
+    "09-automation/02-ansible": [["Что нельзя использовать для отступов в YAML?", "Табы", "Пробелы", "Дефисы"]]
   };
 
   function make(tag, cls, text) {
     var e = document.createElement(tag); e.className = cls; if (text) e.textContent = text; return e;
-  }
-
-  function header(art) {
-    var h1 = art.querySelector("h1");
-    if (!h1 || art.querySelector(".hero, .page-meta")) return;
-    var minutes = Math.max(1, Math.round(art.textContent.split(/\s+/).length / 160));
-    var tab = document.querySelector(".md-tabs__item--active .md-tabs__link");
-    var meta = make("div", "page-meta");
-    if (tab) meta.appendChild(make("strong", "", tab.textContent.trim()));
-    meta.appendChild(make("span", "", "Чтение: около " + minutes + " мин"));
-    h1.parentNode.insertBefore(meta, h1.nextSibling);
   }
 
   function quiz(art) {
@@ -56,7 +68,7 @@
 
   function init() {
     var art = document.querySelector("article.md-content__inner");
-    if (art) { header(art); quiz(art); }
+    if (art) quiz(art);
   }
   if (typeof document$ !== "undefined") document$.subscribe(init);
   else document.addEventListener("DOMContentLoaded", init);

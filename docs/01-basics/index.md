@@ -38,10 +38,36 @@
 
     [:octicons-arrow-right-24: Открыть](04-operating-systems.md)
 
+-   :material-harddisk:{ .lg .middle } __Файловые системы и хранение данных__
+
+    ---
+
+    Разделы, монтирование, fstab
+
+    [:octicons-arrow-right-24: Открыть](05-filesystems.md)
+
+-   :material-cog-sync-outline:{ .lg .middle } __Процессы, память, драйверы__
+
+    ---
+
+    Службы, systemd, swap
+
+    [:octicons-arrow-right-24: Открыть](06-processes.md)
+
+-   :material-console:{ .lg .middle } __Основы работы в терминале__
+
+    ---
+
+    Команды, конвейер, права
+
+    [:octicons-arrow-right-24: Открыть](07-terminal.md)
+
+-   :material-wrench-outline:{ .lg .middle } __Поиск неисправностей__
+
+    ---
+
+    Порядок проверки сети и служб
+
+    [:octicons-arrow-right-24: Открыть](08-troubleshooting.md)
+
 </div>
-
-## Планируется
-
-- [ ] Файловые системы и хранение данных
-- [ ] Процессы, память, драйверы
-- [ ] Основы работы в терминале

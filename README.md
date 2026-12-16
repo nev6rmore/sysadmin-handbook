@@ -21,7 +21,7 @@
 | [Автоматизация](https://nev6rmore.github.io/sysadmin-handbook/09-automation/) | Ansible, YAML, bash |
 | [Демо-экзамен](https://nev6rmore.github.io/sysadmin-handbook/10-demo-exam/) | структура, разбор заданий, отчёт |
 
-Курс пополняется, часть разделов ещё в работе.
+Курс пополняется.
 
 ## Как пользоваться
 
