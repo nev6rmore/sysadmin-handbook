@@ -22,7 +22,7 @@
 | 5 | Ansible на BR-SRV: инвентарь из HQ-SRV, HQ-CLI, HQ-RTR, BR-RTR; рабочий каталог `/etc/ansible`; `ping` без ошибок и предупреждений | Автоматизация: Ansible |
 | 6 | Веб-приложение в Docker на BR-SRV: стек приложения и БД через `compose.yaml`, образы из `Additional.iso`, приложение `testapp` на порту 8080 | Виртуализация и контейнеры: Docker Compose |
 | 7 | Веб-приложение на HQ-SRV: Apache, MariaDB, импорт `dump.sql` в базу `webdb`, пользователь БД `web`, файлы `index.php` и `logo.png` в корень сайта, учётные данные БД в `index.php` | Сервисы: Apache и MariaDB |
-| 8 | Проброс портов (DNAT): 8080 на BR-RTR в `testapp`, 8080 на HQ-RTR в веб-приложение HQ-SRV, 2027 на HQ-RTR в HQ-SRV, 2027 на BR-RTR в BR-SRV | Сети: NAT и проброс портов |
+| 8 | Проброс портов (DNAT): 8080 на BR-RTR в `testapp`, 8080 на HQ-RTR в веб-приложение HQ-SRV, 2027 на HQ-RTR в HQ-SRV, 2027 на BR-RTR в BR-SRV | [NAT и проброс портов](../02-networking/13-nat-iptables.md) |
 | 9 | Установить Яндекс Браузер на HQ-CLI, отметить в отчёте | Linux: пакетные менеджеры |
 
 ## Рекомендуемый порядок

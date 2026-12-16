@@ -6,11 +6,49 @@
 
 ## Страницы раздела
 
-1. [Структура и оценивание](01-structure.md)
-2. [Задание 1. Настройка сетевой инфраструктуры](02-task1-network.md)
-3. [Задание 2. Организация сетевого администрирования](03-task2-administration.md)
-4. [Задание 3. Эксплуатация объектов сетевой инфраструктуры](04-task3-operation.md)
-5. [Отчёт и организация работы на экзамене](05-report.md)
+<div class="grid cards" markdown>
+
+-   :material-format-list-checks:{ .lg .middle } __Структура и оценивание__
+
+    ---
+
+    Уровни, время, баллы, стенд
+
+    [:octicons-arrow-right-24: Открыть](01-structure.md)
+
+-   :material-lan:{ .lg .middle } __Задание 1. Сетевая инфраструктура__
+
+    ---
+
+    Адресация, VLAN, GRE, OSPF, NAT, DHCP, DNS
+
+    [:octicons-arrow-right-24: Открыть](02-task1-network.md)
+
+-   :material-server:{ .lg .middle } __Задание 2. Сетевое администрирование__
+
+    ---
+
+    Samba DC, RAID, NFS, Ansible, Docker, веб-приложения
+
+    [:octicons-arrow-right-24: Открыть](03-task2-administration.md)
+
+-   :material-wrench-outline:{ .lg .middle } __Задание 3. Эксплуатация__
+
+    ---
+
+    Прокси, сертификаты, мониторинг, fail2ban, бэкап
+
+    [:octicons-arrow-right-24: Открыть](04-task3-operation.md)
+
+-   :material-file-document-edit-outline:{ .lg .middle } __Отчёт и организация работы__
+
+    ---
+
+    Оформление отчёта, время, правила
+
+    [:octicons-arrow-right-24: Открыть](05-report.md)
+
+</div>
 
 !!! note "Источник"
     Страницы составлены по официальной спецификации КИМ (образцы заданий). Актуальные требования, приложения и тексты заданий на вашем экзамене берите из материалов, которые выдаст центр проведения экзамена.
