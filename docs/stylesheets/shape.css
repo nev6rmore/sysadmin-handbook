@@ -61,3 +61,17 @@
 
 /* на главной не нужна кнопка редактирования */
 .md-content__inner:has(.hero) > .md-content__button { display: none; }
+
+/* шапка статьи и мини-тест */
+.md-typeset .page-meta { display: flex; flex-wrap: wrap; gap: 1rem; margin: -.8rem 0 1.6rem; padding: .5rem .8rem; border: 1px solid var(--md-typeset-table-color); border-left: 3px solid #b91c1c; border-radius: 6px; font-size: .7rem; color: var(--md-default-fg-color--light); background: linear-gradient(90deg, #b91c1c1f, transparent 60%); }
+.md-typeset .quiz { margin-top: 2.4rem; padding: 1rem; border: 1px solid var(--md-typeset-table-color); border-top: 2px solid #b91c1c; border-radius: 6px; }
+.md-typeset .quiz-title { margin-top: 0; font-size: 1rem; font-weight: 700; }
+.md-typeset .quiz-q { font-weight: 600; margin: 1rem 0 .4rem; }
+.md-typeset .quiz-row { display: flex; flex-wrap: wrap; gap: .5rem; }
+.md-typeset .quiz button { min-height: 40px; padding: .4rem .9rem; border: 1px solid var(--md-default-fg-color--lighter); border-radius: 6px; background: transparent; color: var(--md-typeset-color); font: inherit; cursor: pointer; }
+.md-typeset .quiz button:not(:disabled):hover { border-color: #e11d2e; }
+.md-typeset .quiz button:disabled { cursor: default; }
+.md-typeset .quiz button.right { border-color: #22c55e; background: #22c55e26; }
+.md-typeset .quiz button.right::after { content: " ✓"; }
+.md-typeset .quiz button.wrong { border-color: #e11d2e; background: #e11d2e26; }
+.md-typeset .quiz button.wrong::after { content: " ✗"; }
