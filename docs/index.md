@@ -5,14 +5,19 @@ hide:
   - toc
 ---
 
-<div class="wow">
-<div class="wow-head">
-<h1>Стань тем, у кого всё пингуется</h1>
-<p>Курс системного администратора с нуля: теория, практика и демонстрационный экзамен.</p>
-<p><a class="md-button md-button--primary" href="01-basics/">Начать с основ</a> <a class="md-button" href="10-demo-exam/">Демо-экзамен</a></p>
-</div>
-<div id="net"></div>
-<div id="term"></div>
+<div class="hero" markdown>
+
+<span class="hero-badge">Системное и сетевое администрирование</span>
+
+# Методичка системного администратора
+
+Полный курс с нуля: сначала теория, потом практика, в конце подготовка к демонстрационному экзамену.
+
+[Начать с основ :material-arrow-right:](01-basics/index.md){ .md-button .md-button--primary }
+[Демо-экзамен](10-demo-exam/index.md){ .md-button }
+
+<div class="hero-terminal"><span class="t-prompt">admin@handbook:~$</span> <span id="typed"></span><span class="t-cursor"></span></div>
+
 </div>
 
 !!! tip "С чего начать"
