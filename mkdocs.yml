@@ -48,6 +48,7 @@ theme:
 
 extra_css:
   - stylesheets/extra.css
+  - stylesheets/animations.css
 
 extra_javascript:
   - javascripts/extra.js
@@ -60,7 +61,8 @@ extra:
 plugins:
   - search:
       lang: [ru, en]
-  - awesome-pages
+  - awesome-pages:
+      filename: pages.yml
 
 markdown_extensions:
   - abbr

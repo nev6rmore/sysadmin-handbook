@@ -16,6 +16,8 @@ hide:
 [Начать с основ :material-arrow-right:](01-basics/index.md){ .md-button .md-button--primary }
 [Демо-экзамен](10-demo-exam/index.md){ .md-button }
 
+<div class="hero-terminal"><span class="t-prompt">admin@handbook:~$</span> <span id="typed"></span><span class="t-cursor"></span></div>
+
 </div>
 
 !!! tip "С чего начать"
