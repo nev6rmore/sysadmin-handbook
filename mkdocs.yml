@@ -50,10 +50,12 @@ extra_css:
   - stylesheets/extra.css
   - stylesheets/animations.css
   - stylesheets/tools.css
+  - stylesheets/home.css
 
 extra_javascript:
   - javascripts/extra.js
   - javascripts/tools.js
+  - javascripts/home.js
 
 extra:
   social:
