@@ -49,9 +49,11 @@ theme:
 extra_css:
   - stylesheets/extra.css
   - stylesheets/animations.css
+  - stylesheets/tools.css
 
 extra_javascript:
   - javascripts/extra.js
+  - javascripts/tools.js
 
 extra:
   social:

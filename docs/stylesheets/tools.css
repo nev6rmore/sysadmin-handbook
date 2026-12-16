@@ -1,0 +1,37 @@
+/* Калькуляторы */
+.md-typeset .tool { border: 1px solid var(--md-typeset-table-color); border-top: 3px solid var(--rb-red); border-radius: .8rem; padding: 1rem; margin: 1.2rem 0; background: var(--md-code-bg-color); }
+.md-typeset .tool-title { margin-top: 0; font-weight: 700; font-size: .85rem; }
+.md-typeset .tool label { display: block; margin-bottom: .6rem; color: var(--md-default-fg-color--light); }
+.md-typeset .tool input { display: block; box-sizing: border-box; width: 100%; margin-top: .2rem; padding: .5rem .7rem; font: 16px var(--md-code-font-family); color: var(--md-typeset-color); background: var(--md-default-bg-color); border: 1px solid var(--md-default-fg-color--lighter); border-radius: .5rem; }
+.md-typeset .tool input:focus { outline: 2px solid var(--rb-red-bright); outline-offset: 1px; }
+.md-typeset .tool dl { display: grid; grid-template-columns: auto 1fr; gap: .35rem 1rem; margin: .4rem 0 0; }
+.md-typeset .tool dt { font-weight: 400; margin: 0; color: var(--md-default-fg-color--light); }
+.md-typeset .tool dd { margin: 0; font-family: var(--md-code-font-family); overflow-wrap: anywhere; }
+
+/* Прочитано */
+.md-typeset .read-btn { display: block; margin: 2rem auto 0; min-height: 44px; padding: .6rem 1.4rem; border: 1px solid var(--rb-red); border-radius: 999px; background: transparent; color: var(--md-typeset-color); font: inherit; font-weight: 600; cursor: pointer; }
+.md-typeset .read-btn[aria-pressed="true"] { background: var(--rb-red); color: #fff; }
+.md-nav__link.is-read::after { content: "✓"; margin-left: auto; padding-left: .4rem; color: var(--rb-red-bright); }
+
+/* Телефон */
+@media screen and (max-width: 44.9375em) {
+  .md-typeset { font-size: .8rem; line-height: 1.65; overflow-wrap: break-word; }
+  .reveal.admonition, .reveal.tabbed-set { transform: translateY(20px); }
+  .reveal.reveal-in { transform: none; }
+  .md-typeset .hero { text-align: left; border-radius: 1rem; }
+  .md-typeset .hero h1 { font-size: 1.65em; line-height: 1.2; hyphens: auto; }
+  .md-typeset .hero .md-button { display: block; margin-bottom: .5rem; text-align: center; }
+  .md-typeset .hero-terminal { max-width: 100%; overflow: hidden; font-size: .65rem; }
+  .md-typeset .highlight { margin-left: -.2rem; margin-right: -.2rem; }
+  .md-typeset pre > code { font-size: .72rem; }
+  .md-nav--primary .md-nav__link { min-height: 40px; align-items: center; }
+
+  .md-typeset table.to-cards:not([class="md"]) { display: block; border: 0; box-shadow: none; background: transparent; overflow: visible; }
+  .md-typeset table.to-cards thead { display: none; }
+  .md-typeset table.to-cards tbody, .md-typeset table.to-cards tr, .md-typeset table.to-cards td { display: block; width: auto; min-width: 0; }
+  .md-typeset table.to-cards tr { margin-bottom: .7rem; border: 1px solid var(--md-typeset-table-color); border-left: 3px solid var(--rb-red); border-radius: .6rem; }
+  .md-typeset table.to-cards td { border: 0; padding: .35rem .8rem; text-align: left; }
+  .md-typeset table.to-cards td::before { content: attr(data-label); display: block; font-size: .6rem; color: var(--md-default-fg-color--lighter); }
+  .md-typeset table.to-cards td:first-child { font-weight: 700; padding-top: .6rem; }
+  .md-typeset table.to-cards td:first-child::before, .md-typeset table.to-cards td.is-empty { display: none; }
+}
