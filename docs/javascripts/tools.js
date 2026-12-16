@@ -76,6 +76,7 @@
   function tables() {
     document.querySelectorAll(".md-typeset table:not([class])").forEach(function (t) {
       var heads = Array.prototype.map.call(t.querySelectorAll("thead th"), function (th) { return th.textContent.trim(); });
+      if (heads[0] === "№") { checklist(t); return; }
       var cells = Array.prototype.slice.call(t.querySelectorAll("tbody td"));
       var wordy = cells.some(function (td) { return td.textContent.length > 16; });
       if (heads.length < 2 || !wordy) return;
@@ -85,7 +86,24 @@
           if (!td.textContent.trim()) td.classList.add("is-empty");
         });
       });
-      t.classList.add("to-cards");
+      t.setAttribute("data-cards", "");
+    });
+  }
+
+  /* Чек-листы заданий: галочки запоминаются в браузере */
+  function checklist(t) {
+    if (t.hasAttribute("data-tasks")) return;
+    t.setAttribute("data-tasks", "");
+    t.querySelectorAll("tbody tr").forEach(function (tr) {
+      var key = "task:" + location.pathname + ":" + tr.cells[0].textContent.trim();
+      var box = el('<input type="checkbox" aria-label="Выполнено">');
+      try { box.checked = !!localStorage.getItem(key); } catch (e) {}
+      tr.classList.toggle("done", box.checked);
+      box.addEventListener("change", function () {
+        tr.classList.toggle("done", box.checked);
+        try { if (box.checked) localStorage.setItem(key, "1"); else localStorage.removeItem(key); } catch (e) {}
+      });
+      tr.cells[0].appendChild(box);
     });
   }
 
