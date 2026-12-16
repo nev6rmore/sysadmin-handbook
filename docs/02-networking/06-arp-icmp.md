@@ -27,6 +27,16 @@ arp -a          # то же в Windows
 !!! note "Запись FAILED"
     Если в кэше запись FAILED для адреса из вашей сети, проблема на втором уровне: устройство выключено, неверный адрес, нет связи по кабелю или VLAN.
 
+```mermaid
+sequenceDiagram
+ participant A as ПК A
+ participant B as ПК B
+ A->>B: ARP: у кого этот IP? (всем)
+ B-->>A: ARP: у меня, вот MAC
+ A->>B: ICMP Echo Request
+ B-->>A: ICMP Echo Reply
+```
+
 ## ICMP
 
 **ICMP** это служебный протокол сетевого уровня. Он не передаёт данные приложений, а сообщает о состоянии сети.

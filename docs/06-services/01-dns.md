@@ -4,6 +4,17 @@
 
 **DNS** (Domain Name System) переводит понятные имена (`hq-srv.au-team.irpo`) в IP-адреса и обратно. Без него пришлось бы запоминать адреса.
 
+```mermaid
+sequenceDiagram
+ participant C as Клиент
+ participant D as DNS-сервер
+ participant F as Forwarder
+ C->>D: какой IP у имени?
+ D->>F: если не знает сам
+ F-->>D: ответ
+ D-->>C: IP-адрес
+```
+
 ## Как устроено
 
 Пространство имён иерархическое. Читается справа налево:

@@ -4,6 +4,16 @@
 
 **DHCP** автоматически выдаёт устройствам сетевые настройки: IP-адрес, маску, шлюз, DNS-серверы. Без него адреса пришлось бы вводить вручную на каждом устройстве.
 
+```mermaid
+sequenceDiagram
+ participant C as Клиент
+ participant S as DHCP-сервер
+ C->>S: Discover
+ S-->>C: Offer
+ C->>S: Request
+ S-->>C: Acknowledge
+```
+
 ## Как работает: DORA
 
 Обмен идёт по UDP, порты 67 (сервер) и 68 (клиент).
