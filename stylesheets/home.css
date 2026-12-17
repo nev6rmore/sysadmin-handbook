@@ -1,0 +1,32 @@
+.md-typeset .wow { display: grid; grid-template-columns: 1fr 1.15fr; gap: 1.2rem; align-items: center; margin-bottom: 2rem; padding: 2rem; border-radius: 1.2rem; border: 1px solid #3a1518; color: #e8e8ea; background: radial-gradient(circle at 80% 0%, #ff3b3b40, transparent 55%), linear-gradient(#ffffff0a 1px, transparent 1px) 0 0/28px 28px, linear-gradient(90deg, #ffffff0a 1px, transparent 1px) 0 0/28px 28px, #09090b; box-shadow: 0 20px 80px #e11d2e33; }
+.md-typeset .wow h1 { margin: 0 0 .8rem; font-size: 2.7em; line-height: 1.08; font-weight: 800; letter-spacing: -.03em; color: transparent; background: linear-gradient(100deg, #fff 30%, #ff3b3b 50%, #fff 70%) 0 0/250% 100%; -webkit-background-clip: text; background-clip: text; animation: sheen 6s linear infinite; }
+@keyframes sheen { to { background-position: -250% 0; } }
+.md-typeset .wow .md-button:not(.md-button--primary) { color: #fff; }
+.wow svg { display: block; width: 100%; height: auto; overflow: visible; }
+.wow .wire { stroke: #7f1d1d; stroke-width: 2; stroke-dasharray: 6 5; }
+.wow .pkt { fill: #ff3b3b; filter: drop-shadow(0 0 6px #ff3b3b); }
+.wow .pkt.back { fill: #fff; }
+.wow .node { cursor: pointer; }
+.wow .node rect { fill: #141417; stroke: #ff3b3b; stroke-width: 1.5; transition: fill .2s; }
+.wow .node text { fill: #fff; font: 700 14px var(--md-code-font-family); text-anchor: middle; }
+.wow .node:hover rect, .wow .node:focus-visible rect, .wow .node.on rect { fill: #b91c1c; filter: drop-shadow(0 0 10px #ff3b3b); }
+.wow #term { grid-column: 1 / -1; min-width: 0; border: 1px solid #2a2a30; border-radius: .8rem; background: #000c; font-family: var(--md-code-font-family); font-size: .7rem; }
+.wow .t-bar { display: flex; gap: .35rem; align-items: center; padding: .5rem .8rem; border-bottom: 1px solid #222; color: #8b8b93; }
+.wow .t-bar i { width: .6rem; height: .6rem; border-radius: 50%; background: #7f1d1d; }
+.wow .t-bar i:first-child { background: #ff3b3b; }
+.wow .t-bar span { margin-left: .5rem; }
+.wow .t-out { height: 11rem; overflow-y: auto; padding: .6rem .8rem; white-space: pre-wrap; overflow-wrap: anywhere; }
+.wow .t-cmd { color: #fff; font-weight: 700; } .wow .t-ok { color: #86efac; } .wow .t-err { color: #ff7a7f; }
+.wow .t-line { display: flex; gap: .5rem; padding: .3rem .8rem; color: #ff3b3b; }
+.wow .t-line input { flex: 1; min-width: 0; border: 0; border-bottom: 1px solid #333; background: transparent; color: #fff; font: 16px var(--md-code-font-family); }
+.wow .t-line input:focus { outline: 0; border-bottom-color: #ff3b3b; }
+.wow .t-chips { display: flex; flex-wrap: wrap; gap: .4rem; padding: .6rem .8rem .8rem; }
+.wow .t-chips button { min-height: 36px; padding: .2rem .8rem; border: 1px solid #3a1518; border-radius: 999px; background: #141417; color: #ff9aa0; font: inherit; cursor: pointer; }
+.wow .t-chips button:hover { border-color: #ff3b3b; color: #fff; }
+.is-home .md-grid { max-width: 76rem; }
+@media screen and (max-width: 59.9375em) {
+  .md-typeset .wow { grid-template-columns: minmax(0, 1fr); padding: 1.2rem .8rem; }
+  .md-typeset .wow h1 { font-size: 2em; }
+  .wow .node text { font-size: 17px; }
+}
+@media (prefers-reduced-motion: reduce) { .md-typeset .wow h1 { animation: none; } }

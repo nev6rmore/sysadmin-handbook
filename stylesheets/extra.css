@@ -1,0 +1,472 @@
+/* =====================================================
+   Красно-чёрная тема методички
+   ===================================================== */
+
+:root {
+  --rb-red:        #e11d2e;
+  --rb-red-bright: #ff3b3b;
+  --rb-red-soft:   #ff7a7f;
+  --rb-red-deep:   #7f1d1d;
+  --rb-line: linear-gradient(90deg, #7f1d1d 0%, #ff3b3b 50%, #7f1d1d 100%);
+}
+
+/* ---------- Тёмная схема (по умолчанию) ---------- */
+[data-md-color-scheme="slate"] {
+  --md-default-bg-color:           #0b0b0d;
+  --md-default-bg-color--light:    #0b0b0db3;
+  --md-default-bg-color--lighter:  #0b0b0d4d;
+  --md-default-bg-color--lightest: #0b0b0d1a;
+  --md-default-fg-color:           #f3f3f4;
+  --md-default-fg-color--light:    #c9c9ce;
+  --md-default-fg-color--lighter:  #8b8b93;
+  --md-default-fg-color--lightest: #26262b;
+
+  --md-primary-fg-color:        #000000;
+  --md-primary-fg-color--light: #1a1a1d;
+  --md-primary-fg-color--dark:  #000000;
+  --md-primary-bg-color:        #ffffff;
+  --md-primary-bg-color--light: #ffffffb3;
+
+  --md-accent-fg-color:              #ff3b3b;
+  --md-accent-fg-color--transparent: #ff3b3b1a;
+  --md-accent-bg-color:              #ffffff;
+
+  --md-typeset-color:       #e8e8ea;
+  --md-typeset-a-color:     #ff5a5f;
+  --md-typeset-mark-color:  #ff3b3b40;
+  --md-typeset-table-color: #2a2a30;
+
+  --md-code-bg-color: #141417;
+  --md-code-fg-color: #e8e8ea;
+
+  --md-footer-bg-color:      #000000;
+  --md-footer-bg-color--dark: #000000;
+}
+
+/* ---------- Светлая схема ---------- */
+[data-md-color-scheme="default"] {
+  --md-primary-fg-color:        #0b0b0d;
+  --md-primary-fg-color--light: #26262b;
+  --md-primary-fg-color--dark:  #000000;
+  --md-primary-bg-color:        #ffffff;
+  --md-primary-bg-color--light: #ffffffb3;
+
+  --md-accent-fg-color:              #d11a2a;
+  --md-accent-fg-color--transparent: #d11a2a1a;
+  --md-accent-bg-color:              #ffffff;
+
+  --md-typeset-a-color:     #c4161f;
+  --md-typeset-table-color: #e8dcdc;
+  --md-code-bg-color:       #f6f1f1;
+
+  --md-footer-bg-color:      #0b0b0d;
+  --md-footer-bg-color--dark: #000000;
+}
+
+/* ---------- Общее ---------- */
+::selection {
+  background: rgba(255, 59, 59, 0.45);
+  color: #ffffff;
+}
+
+html {
+  scrollbar-color: #7f1d1d transparent;
+}
+::-webkit-scrollbar { width: 10px; height: 10px; }
+::-webkit-scrollbar-track { background: transparent; }
+::-webkit-scrollbar-thumb {
+  background: #5b1515;
+  border-radius: 8px;
+}
+::-webkit-scrollbar-thumb:hover { background: var(--rb-red); }
+
+/* Полоса прогресса чтения */
+#read-progress {
+  position: fixed;
+  top: 0;
+  left: 0;
+  height: 3px;
+  width: 0;
+  background: linear-gradient(90deg, #7f1d1d, #ff3b3b);
+  z-index: 1000;
+  transition: width 0.08s linear;
+  pointer-events: none;
+}
+
+/* ---------- Шапка ---------- */
+.md-header {
+  background: #000000;
+  box-shadow: none;
+  border-bottom: 2px solid;
+  border-image: var(--rb-line) 1;
+}
+.md-header[data-md-state="shadow"] {
+  box-shadow: 0 6px 24px rgba(255, 59, 59, 0.12);
+}
+.md-header__title {
+  font-weight: 700;
+  letter-spacing: 0.01em;
+}
+.md-header__button.md-logo svg {
+  fill: var(--rb-red-bright);
+}
+.md-search__form {
+  background: rgba(255, 255, 255, 0.08);
+  border-radius: 0.5rem;
+}
+.md-search__form:hover {
+  background: rgba(255, 255, 255, 0.14);
+}
+
+/* ---------- Вкладки разделов ---------- */
+.md-tabs {
+  background: #0a0a0c;
+  border-bottom: 1px solid #1d1d21;
+}
+.md-tabs__link {
+  font-weight: 500;
+  opacity: 0.72;
+  transition: opacity 0.15s, color 0.15s;
+}
+.md-tabs__link:hover {
+  opacity: 1;
+  color: var(--rb-red-soft);
+}
+.md-tabs__item--active .md-tabs__link {
+  opacity: 1;
+  color: var(--rb-red-soft);
+}
+.md-tabs__item--active {
+  box-shadow: inset 0 -3px 0 var(--rb-red-bright);
+}
+
+/* ---------- Левое меню ---------- */
+.md-sidebar--primary .md-nav__item--section > .md-nav__link {
+  color: var(--rb-red-soft);
+  font-weight: 700;
+  font-size: 0.62rem;
+  letter-spacing: 0.1em;
+  text-transform: uppercase;
+}
+.md-sidebar--primary .md-nav__link {
+  transition: color 0.15s;
+}
+.md-sidebar--primary .md-nav__link:hover {
+  color: var(--md-accent-fg-color);
+}
+.md-sidebar--primary .md-nav__link--active {
+  color: var(--md-accent-fg-color);
+  font-weight: 600;
+}
+
+/* ---------- Оглавление страницы (справа) ---------- */
+.md-sidebar--secondary .md-nav__title {
+  color: var(--rb-red-soft);
+  font-size: 0.62rem;
+  font-weight: 700;
+  letter-spacing: 0.1em;
+  text-transform: uppercase;
+}
+.md-nav--secondary > .md-nav__list {
+  border-left: 1px solid var(--md-typeset-table-color);
+  padding-left: 0.2rem;
+}
+.md-sidebar--secondary .md-nav__link {
+  transition: color 0.15s;
+}
+.md-sidebar--secondary .md-nav__link:hover {
+  color: var(--md-accent-fg-color);
+}
+.md-sidebar--secondary .md-nav__link--active {
+  color: var(--md-accent-fg-color);
+  font-weight: 600;
+}
+
+/* ---------- Заголовки ---------- */
+.md-typeset h1 {
+  position: relative;
+  color: var(--md-default-fg-color);
+  font-weight: 800;
+  font-size: 2.1em;
+  letter-spacing: -0.02em;
+  padding-bottom: 0.55em;
+  margin-bottom: 1.1em;
+}
+.md-typeset h1::after {
+  content: "";
+  position: absolute;
+  left: 0;
+  bottom: 0;
+  width: 72px;
+  height: 4px;
+  border-radius: 2px;
+  background: linear-gradient(90deg, #ff3b3b, #7f1d1d);
+}
+.md-typeset h2 {
+  font-weight: 700;
+  margin-top: 2.2em;
+  padding-left: 0.7rem;
+  border-left: 4px solid var(--rb-red-bright);
+}
+.md-typeset h3 {
+  font-weight: 650;
+  color: var(--rb-red-soft);
+}
+[data-md-color-scheme="default"] .md-typeset h3 {
+  color: #b91c1c;
+}
+.md-typeset .headerlink {
+  color: var(--rb-red-bright);
+}
+
+/* ---------- Текст и списки ---------- */
+.md-typeset a {
+  text-decoration: none;
+  border-bottom: 1px solid transparent;
+  transition: border-color 0.15s, color 0.15s;
+}
+.md-typeset a:hover {
+  border-bottom-color: currentColor;
+}
+.md-typeset ul li::marker,
+.md-typeset ol li::marker {
+  color: var(--rb-red-bright);
+  font-weight: 700;
+}
+.md-typeset blockquote {
+  border-left: 4px solid var(--rb-red-bright);
+  color: var(--md-default-fg-color--light);
+}
+.md-typeset hr {
+  border: 0;
+  height: 2px;
+  background: var(--rb-line);
+  opacity: 0.55;
+}
+.md-typeset mark {
+  border-radius: 0.2rem;
+}
+.md-typeset [type="checkbox"]:checked + .task-list-indicator::before {
+  background-color: var(--rb-red-bright);
+}
+
+/* ---------- Таблицы ---------- */
+.md-typeset table:not([class]) {
+  border: 1px solid var(--md-typeset-table-color);
+  border-radius: 0.6rem;
+  overflow: hidden;
+  box-shadow: 0 4px 18px rgba(0, 0, 0, 0.25);
+}
+.md-typeset table:not([class]) th {
+  background: linear-gradient(90deg, #7f1d1d, #b91c1c);
+  color: #ffffff;
+  font-weight: 700;
+  border-bottom: 0;
+}
+.md-typeset table:not([class]) tbody tr:nth-child(even) {
+  background: rgba(255, 255, 255, 0.03);
+}
+[data-md-color-scheme="default"] .md-typeset table:not([class]) tbody tr:nth-child(even) {
+  background: rgba(0, 0, 0, 0.03);
+}
+.md-typeset table:not([class]) tbody tr:hover {
+  background: var(--md-accent-fg-color--transparent);
+}
+
+/* ---------- Код ---------- */
+.md-typeset .highlight {
+  border-left: 3px solid var(--rb-red);
+  border-radius: 0.6rem;
+  overflow: hidden;
+}
+.md-typeset pre > code {
+  border-radius: 0.6rem;
+}
+.md-typeset :not(pre) > code {
+  border-radius: 0.3rem;
+  color: #ff9aa0;
+  background: #1d1215;
+}
+[data-md-color-scheme="default"] .md-typeset :not(pre) > code {
+  color: #9f1239;
+  background: #fbeaea;
+}
+
+/* ---------- Блоки-подсказки ---------- */
+.md-typeset .admonition,
+.md-typeset details {
+  border-radius: 0.6rem;
+  box-shadow: 0 3px 14px rgba(0, 0, 0, 0.18);
+}
+
+/* note: серый */
+.md-typeset .admonition.note,
+.md-typeset details.note { border-color: #8b8b93; }
+.md-typeset .note > .admonition-title,
+.md-typeset .note > summary { background-color: rgba(139, 139, 147, 0.14); }
+.md-typeset .note > .admonition-title::before,
+.md-typeset .note > summary::before,
+.md-typeset .note > summary::after { background-color: #8b8b93; }
+
+/* info: светло-серый */
+.md-typeset .admonition.info,
+.md-typeset details.info { border-color: #b4b4bd; }
+.md-typeset .info > .admonition-title,
+.md-typeset .info > summary { background-color: rgba(180, 180, 189, 0.14); }
+.md-typeset .info > .admonition-title::before,
+.md-typeset .info > summary::before,
+.md-typeset .info > summary::after { background-color: #b4b4bd; }
+
+/* tip: красный */
+.md-typeset .admonition.tip,
+.md-typeset details.tip { border-color: var(--rb-red-bright); }
+.md-typeset .tip > .admonition-title,
+.md-typeset .tip > summary { background-color: rgba(255, 59, 59, 0.12); }
+.md-typeset .tip > .admonition-title::before,
+.md-typeset .tip > summary::before,
+.md-typeset .tip > summary::after { background-color: var(--rb-red-bright); }
+
+/* warning: янтарный */
+.md-typeset .admonition.warning,
+.md-typeset details.warning { border-color: #f59e0b; }
+.md-typeset .warning > .admonition-title,
+.md-typeset .warning > summary { background-color: rgba(245, 158, 11, 0.12); }
+.md-typeset .warning > .admonition-title::before,
+.md-typeset .warning > summary::before,
+.md-typeset .warning > summary::after { background-color: #f59e0b; }
+
+/* ---------- Вкладки в тексте ---------- */
+.md-typeset .tabbed-labels > label {
+  font-weight: 600;
+}
+
+/* ---------- Кнопки ---------- */
+.md-typeset .md-button--primary {
+  background-color: var(--rb-red);
+  border-color: var(--rb-red);
+  color: #ffffff;
+  border-radius: 0.6rem;
+  font-weight: 700;
+}
+.md-typeset .md-button--primary:hover,
+.md-typeset .md-button--primary:focus {
+  background-color: var(--rb-red-bright);
+  border-color: var(--rb-red-bright);
+  color: #ffffff;
+}
+.md-typeset .md-button {
+  border-radius: 0.6rem;
+  font-weight: 600;
+}
+
+/* ---------- Карточки ---------- */
+.md-typeset .grid.cards > ul > li {
+  background: linear-gradient(180deg, #131316, #0e0e10);
+  border: 1px solid #26262b;
+  border-radius: 0.9rem;
+  padding: 0.9rem 1.1rem;
+  box-shadow: 0 4px 16px rgba(0, 0, 0, 0.3);
+  transition: transform 0.15s, box-shadow 0.15s, border-color 0.15s;
+}
+[data-md-color-scheme="default"] .md-typeset .grid.cards > ul > li {
+  background: #ffffff;
+  border-color: #eadede;
+  box-shadow: 0 4px 16px rgba(120, 20, 20, 0.08);
+}
+.md-typeset .grid.cards > ul > li:hover {
+  transform: translateY(-3px);
+  border-color: var(--rb-red-bright);
+  box-shadow: 0 12px 32px rgba(255, 59, 59, 0.16);
+}
+.md-typeset .grid.cards > ul > li > hr {
+  height: 1px;
+  background: rgba(255, 59, 59, 0.35);
+  opacity: 1;
+}
+.md-typeset .grid.cards .twemoji {
+  color: var(--rb-red-bright);
+}
+
+/* ---------- Главный баннер ---------- */
+.md-typeset .hero {
+  position: relative;
+  overflow: hidden;
+  margin: 0 0 2rem;
+  padding: 2.4rem 2.2rem 2.2rem;
+  border-radius: 1.2rem;
+  border: 1px solid #3a1518;
+  background:
+    radial-gradient(900px 260px at 0% 0%, rgba(255, 59, 59, 0.30), transparent 60%),
+    radial-gradient(700px 280px at 100% 100%, rgba(127, 29, 29, 0.55), transparent 60%),
+    #0c0c0e;
+  box-shadow: 0 10px 40px rgba(0, 0, 0, 0.4);
+}
+.md-typeset .hero h1 {
+  color: #ffffff;
+  font-size: 2.4em;
+  margin-top: 0.2em;
+}
+.md-typeset .hero p {
+  color: #d8d8dc;
+  max-width: 38rem;
+  font-size: 0.95rem;
+}
+.md-typeset .hero .hero-badge {
+  display: inline-block;
+  padding: 0.25rem 0.75rem;
+  border: 1px solid rgba(255, 59, 59, 0.45);
+  border-radius: 999px;
+  background: rgba(255, 59, 59, 0.1);
+  color: var(--rb-red-soft);
+  font-size: 0.6rem;
+  font-weight: 700;
+  letter-spacing: 0.14em;
+  text-transform: uppercase;
+}
+.md-typeset .hero .md-button:not(.md-button--primary) {
+  color: #ffffff;
+  border-color: rgba(255, 255, 255, 0.3);
+}
+.md-typeset .hero .md-button:not(.md-button--primary):hover {
+  border-color: var(--rb-red-bright);
+  color: var(--rb-red-soft);
+  background: transparent;
+}
+
+/* ---------- Кнопка «наверх» ---------- */
+.md-top {
+  background: var(--rb-red);
+  color: #ffffff;
+  border-radius: 999px;
+  box-shadow: 0 6px 20px rgba(255, 59, 59, 0.35);
+}
+.md-top:hover {
+  background: var(--rb-red-bright);
+  color: #ffffff;
+}
+
+/* ---------- Подвал ---------- */
+.md-footer {
+  background: #000000;
+  border-top: 2px solid;
+  border-image: var(--rb-line) 1;
+}
+.md-footer-meta {
+  background: #000000;
+}
+.md-footer__link:hover {
+  color: var(--rb-red-soft);
+}
+
+/* ---------- Мобильные ---------- */
+@media screen and (max-width: 44.9375em) {
+  .md-typeset .hero {
+    padding: 1.6rem 1.2rem;
+  }
+  .md-typeset .hero h1 {
+    font-size: 1.8em;
+  }
+  .md-typeset h1 {
+    font-size: 1.7em;
+  }
+}

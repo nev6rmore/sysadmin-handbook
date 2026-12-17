@@ -1,0 +1,77 @@
+/* Строгие углы */
+.md-typeset .hero, .md-typeset .grid.cards > ul > li, .md-typeset .admonition, .md-typeset details,
+.md-typeset .md-button, .md-typeset .hero .hero-badge, .md-typeset .hero-terminal, .md-typeset .highlight,
+.md-typeset pre > code, .md-typeset table:not([class]), .md-typeset .tool, .md-typeset .tool input,
+.md-typeset .read-btn, .md-search__form, .md-typeset table[data-cards] tr, .md-typeset .mermaid { border-radius: 6px; }
+.md-typeset .hero .headerlink { display: none; }
+.md-typeset .hero p:has(.md-button) { display: flex; flex-wrap: wrap; gap: .6rem; }
+.md-typeset .hero .md-button { margin: 0; }
+.md-typeset .mermaid { margin: 1.2rem 0; padding: .8rem .4rem; border: 1px solid var(--md-typeset-table-color); border-top: 2px solid var(--rb-red); overflow-x: auto; text-align: center; }
+:root {
+  --md-mermaid-node-bg-color: var(--md-code-bg-color);
+  --md-mermaid-node-fg-color: #e11d2e;
+  --md-mermaid-edge-color: #e11d2e;
+  --md-mermaid-label-fg-color: var(--md-typeset-color);
+  --md-mermaid-label-bg-color: var(--md-default-bg-color);
+}
+
+@media screen and (max-width: 44.9375em) {
+  /* баннер во всю ширину экрана, без рамки-коробки */
+  .md-typeset .hero { margin: -.6rem -.8rem 1.2rem; padding: 1.8rem .9rem 1.4rem; border-width: 0 0 2px; border-color: #e11d2e; border-radius: 0; box-shadow: none; }
+  .md-typeset .hero .hero-badge { padding: 0; border: 0; background: none; letter-spacing: 0; text-transform: none; font-size: .7rem; }
+  .md-typeset .hero h1 { font-size: 1.75em; hyphens: manual; margin-bottom: .6rem; }
+  .md-typeset .hero p:has(.md-button) { flex-direction: column; }
+  .md-typeset .hero-terminal { white-space: nowrap; }
+  .md-typeset .hero-terminal .t-prompt { display: block; }
+  /* разделы: плотный список вместо крупных карточек */
+  .md-typeset .grid.cards > ul { grid-gap: .5rem; }
+  .md-typeset .grid.cards > ul > li { padding: .7rem .8rem; border-left: 3px solid #e11d2e; box-shadow: none; }
+  .md-typeset .grid.cards > ul > li > hr { display: none; }
+  .md-typeset .grid.cards > ul > li > p { margin: .25rem 0; }
+}
+
+/* ===== Деловой стиль: линии вместо заливок и свечения ===== */
+.md-typeset h2 { border-left: 0; padding: 0 0 .35rem; border-bottom: 1px solid var(--md-typeset-table-color); }
+.md-typeset h2::before, .md-typeset h2::after, .md-typeset h1::after { display: none; }
+
+.md-typeset table:not([class]) { border: 1px solid var(--md-typeset-table-color); box-shadow: none; }
+.md-typeset table:not([class]) th { background: var(--md-code-bg-color); animation: none; color: var(--md-typeset-color); border-bottom: 2px solid #b91c1c; }
+.md-typeset table:not([class]) td { border-top: 1px solid var(--md-typeset-table-color); }
+.md-typeset table:not([class]) tbody tr:nth-child(even) { background: transparent; }
+
+.md-typeset .admonition, .md-typeset details { border: 1px solid var(--md-typeset-table-color); border-left: 3px solid #b91c1c; box-shadow: none; background: transparent; }
+.md-typeset .admonition > .admonition-title, .md-typeset details > summary { background: var(--md-code-bg-color); }
+.md-typeset .highlight { border: 1px solid var(--md-typeset-table-color); border-left-width: 1px; }
+.md-typeset .grid.cards > ul > li { box-shadow: none; background: transparent; border: 1px solid var(--md-typeset-table-color); transform: none; }
+.md-typeset .grid.cards > ul > li:hover { border-color: #b91c1c; box-shadow: none; transform: none; }
+.md-typeset .hero { box-shadow: none; }
+.md-typeset .md-button { box-shadow: none; }
+
+/* чек-лист: номер, задание, под ним ссылка на тему */
+.md-typeset table[data-tasks] { display: block; overflow: visible; }
+.md-typeset table[data-tasks] thead { display: none; }
+.md-typeset table[data-tasks] tbody { display: block; }
+.md-typeset table[data-tasks] tr { display: grid; grid-template-columns: 3.2rem minmax(0, 1fr); border-bottom: 1px solid var(--md-typeset-table-color); }
+.md-typeset table[data-tasks] tr:last-child { border-bottom: 0; }
+.md-typeset table[data-tasks] td { display: block; min-width: 0; border: 0; padding: .7rem .8rem; }
+.md-typeset table[data-tasks] td:first-child { grid-row: 1 / span 4; text-align: center; font-weight: 700; font-size: .9rem; border-right: 1px solid var(--md-typeset-table-color); }
+.md-typeset table[data-tasks] td:first-child input { display: block; width: 1.1rem; height: 1.1rem; margin: .5rem auto 0; accent-color: #b91c1c; }
+.md-typeset table[data-tasks] td:nth-child(n+3) { padding-top: 0; font-size: .9em; }
+.md-typeset table[data-tasks] tr.done td:nth-child(2) { opacity: .5; text-decoration: line-through; }
+
+/* на главной не нужна кнопка редактирования */
+.md-content__inner:has(.hero) > .md-content__button { display: none; }
+
+/* шапка статьи и мини-тест */
+.md-typeset .page-meta { display: flex; flex-wrap: wrap; gap: 1rem; margin: -.8rem 0 1.6rem; padding: .5rem .8rem; border: 1px solid var(--md-typeset-table-color); border-left: 3px solid #b91c1c; border-radius: 6px; font-size: .7rem; color: var(--md-default-fg-color--light); background: linear-gradient(90deg, #b91c1c1f, transparent 60%); }
+.md-typeset .quiz { margin-top: 2.4rem; padding: 1rem; border: 1px solid var(--md-typeset-table-color); border-top: 2px solid #b91c1c; border-radius: 6px; }
+.md-typeset .quiz-title { margin-top: 0; font-size: 1rem; font-weight: 700; }
+.md-typeset .quiz-q { font-weight: 600; margin: 1rem 0 .4rem; }
+.md-typeset .quiz-row { display: flex; flex-wrap: wrap; gap: .5rem; }
+.md-typeset .quiz button { min-height: 40px; padding: .4rem .9rem; border: 1px solid var(--md-default-fg-color--lighter); border-radius: 6px; background: transparent; color: var(--md-typeset-color); font: inherit; cursor: pointer; }
+.md-typeset .quiz button:not(:disabled):hover { border-color: #e11d2e; }
+.md-typeset .quiz button:disabled { cursor: default; }
+.md-typeset .quiz button.right { border-color: #22c55e; background: #22c55e26; }
+.md-typeset .quiz button.right::after { content: " ✓"; }
+.md-typeset .quiz button.wrong { border-color: #e11d2e; background: #e11d2e26; }
+.md-typeset .quiz button.wrong::after { content: " ✗"; }

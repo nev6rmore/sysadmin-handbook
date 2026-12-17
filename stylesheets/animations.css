@@ -1,0 +1,277 @@
+/* =====================================================
+   Анимации
+   ===================================================== */
+
+html { scroll-behavior: smooth; }
+
+@keyframes pageIn {
+  from { opacity: 0; transform: translateY(14px); }
+  to   { opacity: 1; transform: none; }
+}
+@keyframes flow {
+  to { background-position: -200% 0; }
+}
+@keyframes shine {
+  to { background-position: -200% center; }
+}
+@keyframes ping {
+  0%       { box-shadow: 0 0 0 0 rgba(255, 59, 59, 0.7); }
+  70%, 100% { box-shadow: 0 0 0 9px rgba(255, 59, 59, 0); }
+}
+@keyframes blink {
+  50% { opacity: 0; }
+}
+@keyframes blobA {
+  from { transform: translate(0, 0) scale(1); }
+  to   { transform: translate(140px, 70px) scale(1.25); }
+}
+@keyframes blobB {
+  from { transform: translate(0, 0) scale(1); }
+  to   { transform: translate(-150px, -60px) scale(1.2); }
+}
+@keyframes logoGlow {
+  0%, 100% { filter: drop-shadow(0 0 0 rgba(255, 59, 59, 0)); }
+  50%      { filter: drop-shadow(0 0 8px rgba(255, 59, 59, 0.95)); }
+}
+@keyframes btnGlow {
+  0%, 100% { box-shadow: 0 0 0 0 rgba(255, 59, 59, 0), 0 6px 18px rgba(255, 59, 59, 0.25); }
+  50%      { box-shadow: 0 0 0 6px rgba(255, 59, 59, 0.12), 0 8px 28px rgba(255, 59, 59, 0.5); }
+}
+
+/* ---------- Появление страницы ---------- */
+.md-content__inner {
+  animation: pageIn 0.6s cubic-bezier(0.2, 0.7, 0.2, 1) both;
+}
+
+/* ---------- Шапка ---------- */
+.md-header {
+  border-bottom: 0;
+  border-image: none;
+}
+.md-header::after {
+  content: "";
+  position: absolute;
+  left: 0;
+  right: 0;
+  bottom: 0;
+  height: 2px;
+  background: linear-gradient(90deg, #7f1d1d, #ff3b3b, #7f1d1d, #ff3b3b, #7f1d1d);
+  background-size: 200% 100%;
+  animation: flow 5s linear infinite;
+  pointer-events: none;
+}
+.md-header__button.md-logo svg {
+  animation: logoGlow 3.2s ease-in-out infinite;
+}
+
+/* ---------- Вкладки ---------- */
+.md-tabs__item {
+  transition: box-shadow 0.25s;
+}
+.md-tabs__item:not(.md-tabs__item--active):hover {
+  box-shadow: inset 0 -3px 0 rgba(255, 59, 59, 0.5);
+}
+
+/* ---------- Меню ---------- */
+.md-sidebar--primary .md-nav__link {
+  transition: color 0.15s, transform 0.2s;
+}
+.md-sidebar--primary .md-nav__link:hover {
+  transform: translateX(4px);
+}
+
+/* ---------- Ссылки: линия растёт слева направо ---------- */
+.md-typeset a:not(.md-button):not(.headerlink):not(.md-annotation__index):not(.md-icon) {
+  border-bottom: 0;
+  background-image: linear-gradient(currentColor, currentColor);
+  background-repeat: no-repeat;
+  background-position: 0 100%;
+  background-size: 0 1px;
+  transition: background-size 0.28s ease, color 0.15s;
+}
+.md-typeset a:not(.md-button):not(.headerlink):not(.md-annotation__index):not(.md-icon):hover {
+  background-size: 100% 1px;
+}
+
+/* ---------- Прогресс чтения ---------- */
+#read-progress {
+  box-shadow: 0 0 10px rgba(255, 59, 59, 0.8);
+}
+
+/* ---------- Таблицы: бегущий градиент в шапке ---------- */
+.md-typeset table:not([class]) th {
+  background: linear-gradient(90deg, #7f1d1d, #b91c1c, #7f1d1d, #b91c1c, #7f1d1d);
+  background-size: 200% 100%;
+  animation: flow 7s linear infinite;
+}
+
+/* ---------- Появление блоков при прокрутке ---------- */
+.reveal {
+  opacity: 0;
+  transform: translateY(26px);
+  transition: opacity 0.65s cubic-bezier(0.2, 0.7, 0.2, 1),
+              transform 0.65s cubic-bezier(0.2, 0.7, 0.2, 1);
+  transition-delay: var(--d, 0s);
+}
+.reveal.admonition,
+.reveal.tabbed-set {
+  transform: translateX(-26px);
+}
+.reveal.reveal-in {
+  opacity: 1;
+  transform: none;
+}
+
+/* ---------- Карточки: подсветка за курсором ---------- */
+.md-typeset .grid.cards > ul > li {
+  position: relative;
+  overflow: hidden;
+}
+.md-typeset .grid.cards > ul > li::before {
+  content: "";
+  position: absolute;
+  inset: 0;
+  pointer-events: none;
+  opacity: 0;
+  transition: opacity 0.25s;
+  background: radial-gradient(240px circle at var(--mx, 50%) var(--my, 50%),
+              rgba(255, 59, 59, 0.22), transparent 65%);
+}
+.md-typeset .grid.cards > ul > li:hover::before {
+  opacity: 1;
+}
+.md-typeset .grid.cards .twemoji {
+  transition: transform 0.25s cubic-bezier(0.3, 1.6, 0.5, 1);
+}
+.md-typeset .grid.cards > ul > li:hover > p:first-child .twemoji {
+  transform: scale(1.2) rotate(-8deg);
+}
+.md-typeset .grid.cards a:hover .twemoji {
+  transform: translateX(5px);
+}
+
+/* ---------- Кнопки ---------- */
+.md-typeset .md-button--primary {
+  position: relative;
+  overflow: hidden;
+}
+.md-typeset .md-button--primary::after {
+  content: "";
+  position: absolute;
+  top: 0;
+  left: -130%;
+  width: 60%;
+  height: 100%;
+  background: linear-gradient(120deg, transparent, rgba(255, 255, 255, 0.4), transparent);
+  transform: skewX(-20deg);
+  transition: left 0.6s ease;
+}
+.md-typeset .md-button--primary:hover::after {
+  left: 150%;
+}
+.md-typeset .hero .md-button--primary {
+  animation: btnGlow 2.8s ease-in-out infinite;
+}
+
+/* ---------- Баннер на главной ---------- */
+.md-typeset .hero::before,
+.md-typeset .hero::after {
+  content: "";
+  position: absolute;
+  border-radius: 50%;
+  pointer-events: none;
+  filter: blur(30px);
+}
+.md-typeset .hero::before {
+  width: 360px;
+  height: 360px;
+  top: -140px;
+  left: -100px;
+  background: radial-gradient(circle, rgba(255, 59, 59, 0.5), transparent 65%);
+  animation: blobA 11s ease-in-out infinite alternate;
+}
+.md-typeset .hero::after {
+  width: 420px;
+  height: 420px;
+  bottom: -180px;
+  right: -120px;
+  background: radial-gradient(circle, rgba(185, 28, 28, 0.55), transparent 65%);
+  animation: blobB 13s ease-in-out infinite alternate;
+}
+.md-typeset .hero > *:not(canvas) {
+  position: relative;
+  z-index: 1;
+}
+.md-typeset .hero .hero-canvas {
+  position: absolute;
+  inset: 0;
+  z-index: 0;
+  width: 100%;
+  height: 100%;
+  pointer-events: none;
+}
+
+/* Заголовок с бегущим блеском */
+.md-typeset .hero h1 {
+  background: linear-gradient(90deg, #ffffff 0%, #ffd0d2 25%, #ff5a5f 50%, #ffd0d2 75%, #ffffff 100%);
+  background-size: 200% auto;
+  -webkit-background-clip: text;
+  background-clip: text;
+  color: transparent;
+  -webkit-text-fill-color: transparent;
+  animation: shine 6s linear infinite;
+}
+
+/* Метка с пульсирующей точкой */
+.md-typeset .hero .hero-badge::before {
+  content: "";
+  display: inline-block;
+  width: 6px;
+  height: 6px;
+  margin-right: 0.55rem;
+  vertical-align: 1px;
+  border-radius: 50%;
+  background: var(--rb-red-bright);
+  animation: ping 1.8s ease-out infinite;
+}
+
+/* Терминал с печатающимся текстом */
+.md-typeset .hero .hero-terminal {
+  max-width: 34rem;
+  margin-top: 1.5rem;
+  padding: 0.7rem 1rem;
+  border: 1px solid rgba(255, 59, 59, 0.3);
+  border-radius: 0.6rem;
+  background: rgba(0, 0, 0, 0.55);
+  backdrop-filter: blur(4px);
+  color: #e8e8ea;
+  font-family: var(--md-code-font-family, monospace);
+  font-size: 0.78rem;
+  min-height: 2.6rem;
+}
+.md-typeset .hero .t-prompt {
+  color: var(--rb-red-soft);
+  margin-right: 0.4rem;
+}
+.md-typeset .hero .t-cursor {
+  display: inline-block;
+  width: 0.55em;
+  height: 1.05em;
+  margin-left: 2px;
+  vertical-align: -0.18em;
+  background: var(--rb-red-bright);
+  animation: blink 1s steps(1) infinite;
+}
+
+/* ---------- Уважаем настройку «уменьшить анимацию» ---------- */
+@media (prefers-reduced-motion: reduce) {
+  *, *::before, *::after {
+    animation: none !important;
+    transition-duration: 0.01ms !important;
+    scroll-behavior: auto !important;
+  }
+  .reveal {
+    opacity: 1 !important;
+    transform: none !important;
+  }
+}
