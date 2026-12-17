@@ -48,6 +48,14 @@
 
     [:octicons-arrow-right-24: Открыть](05-report.md)
 
+-   :material-format-list-numbered:{ .lg .middle } __Разбор задания 3 по шагам__
+
+    ---
+
+    Команды и ссылки на подробные страницы
+
+    [:octicons-arrow-right-24: Открыть](07-task3-walkthrough.md)
+
 </div>
 
 !!! note "Источник"

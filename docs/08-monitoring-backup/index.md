@@ -30,4 +30,12 @@
 
     [:octicons-arrow-right-24: Открыть](03-backup.md)
 
+-   :material-speedometer:{ .lg .middle } __atop__
+
+    ---
+
+    История нагрузки сервера и настройка интервала
+
+    [:octicons-arrow-right-24: Открыть](04-atop.md)
+
 </div>

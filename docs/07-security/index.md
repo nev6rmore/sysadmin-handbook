@@ -30,4 +30,12 @@
 
     [:octicons-arrow-right-24: Открыть](03-certificates-vpn.md)
 
+-   :material-certificate-outline:{ .lg .middle } __Центр сертификации и HTTPS__
+
+    ---
+
+    Свой CA, выпуск сертификатов, доверие на клиенте
+
+    [:octicons-arrow-right-24: Открыть](04-pki-ca.md)
+
 </div>

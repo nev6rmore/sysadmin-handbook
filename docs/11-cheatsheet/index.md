@@ -50,3 +50,41 @@
 | `named-checkconf` | BIND |
 | `named-checkzone зона файл` | файл зоны |
 | `mount -a` | записи `/etc/fstab` |
+
+## Домен Samba
+
+| Команда | Что делает |
+|---|---|
+| `samba-tool user create имя` | создать пользователя домена |
+| `samba-tool user list` | список пользователей |
+| `samba-tool group addmembers группа имя1,имя2` | добавить в группу |
+| `samba-tool domain passwordsettings show` | политика паролей |
+| `realm join -U administrator домен` | ввести клиент в домен |
+
+## Веб и база данных
+
+| Команда | Что делает |
+|---|---|
+| `apache2ctl configtest` | проверка настроек Apache |
+| `sudo mariadb -e "SHOW DATABASES;"` | список баз данных |
+| `sudo mariadb база < dump.sql` | импорт дампа |
+| `curl -I http://localhost` | ответ сайта |
+
+## Nginx и сертификаты
+
+| Команда | Что делает |
+|---|---|
+| `nginx -t` | проверка конфигурации |
+| `systemctl reload nginx` | применить без остановки |
+| `htpasswd -c файл пользователь` | создать файл паролей |
+| `openssl verify -CAfile ca.crt web.crt` | проверить подпись сертификата |
+| `openssl x509 -in web.crt -noout -dates` | срок действия |
+
+## Печать и нагрузка
+
+| Команда | Что делает |
+|---|---|
+| `lpstat -t` | принтеры и очереди |
+| `lpadmin -d имя` | принтер по умолчанию |
+| `atop -r файл` | открыть журнал atop |
+| `systemctl cat atop` | откуда служба берёт настройки |
